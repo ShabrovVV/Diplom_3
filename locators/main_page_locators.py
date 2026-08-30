@@ -1,13 +1,31 @@
 from selenium.webdriver.common.by import By
 
+
 class MainPageLocators:
-    CONSTRUCTOR_BUTTON = (By.XPATH, "//p[contains(text(),'Конструктор')]")
-    ORDER_FEED_BUTTON = (By.XPATH, "//p[contains(text(),'Лента Заказов')]")
-    INGREDIENT_CARD = (By.XPATH, "(//a[contains(@class, 'BurgerIngredient_ingredient')])[1]")
-    INGREDIENT_MODAL = (By.XPATH, "//section[contains(@class, 'Modal_modal_opened')]")
-    INGREDIENT_MODAL_CLOSE_BUTTON = (By.XPATH, "//section[contains(@class, 'Modal_modal_opened')]//button[contains(@class, 'close')]")
-    INGREDIENT_COUNTER = (By.XPATH, "(//a[contains(@class, 'BurgerIngredient_ingredient')])[1]//p[contains(@class, 'counter')]")
-    BASKET_AREA = (By.XPATH, "//section[contains(@class, 'BurgerConstructor_basket')]")
-    CREATE_ORDER_BUTTON = (By.XPATH, "//button[contains(text(),'Оформить заказ')]")
-    MODAL_ORDER_NUMBER = (By.XPATH, "//h2[contains(@class, 'Modal_modal__title')]")
-    MODAL_ORDER_CLOSE_BUTTON = (By.XPATH, "//section[contains(@class, 'Modal_modal_opened')]//button[contains(@class, 'close')]")
+    """Локаторы главной страницы (конструктор бургера)."""
+
+    # --- Навигация в шапке ---
+    CONSTRUCTOR_LINK = (By.XPATH, '//p[text()="Конструктор"]/parent::a')
+    ORDER_FEED_LINK = (By.XPATH, '//p[text()="Лента Заказов"]/parent::a')
+    LOGIN_BUTTON_HEADER = (By.XPATH, '//button[text()="Войти в аккаунт"]')
+    PROFILE_LINK = (By.XPATH, '//p[text()="Личный Кабинет"]')
+
+    # --- Признак того, что мы на странице конструктора ---
+    CONSTRUCTOR_TITLE = (By.XPATH, '//h1[text()="Соберите бургер"]')
+
+    # --- Ингредиенты ---
+    BUN_INGREDIENT = (By.XPATH, '//p[text()="Флюоресцентная булка R2-D3"]/ancestor::a')
+    INGREDIENT_COUNTER = (By.XPATH, "//*[contains(@class, 'counter_counter__num__')]")
+
+    # --- Всплывающее окно с деталями ингредиента ---
+    INGREDIENT_DETAILS_TITLE = (By.XPATH, '//h2[text()="Детали ингредиента"]')
+    MODAL_CLOSE_BUTTON = (By.XPATH, "//button[contains(@class, 'Modal_modal__close')]")
+    
+    # --- Корзина / оформление заказа ---
+    ORDER_BASKET_DROP_ZONE = (By.XPATH, "//div[contains(@class, 'BurgerConstructor_basket__container__')]")
+    CREATE_ORDER_BUTTON = (By.XPATH, '//button[text()="Оформить заказ"]')
+
+    # --- Модальное окно с номером заказа ---
+    ORDER_NUMBER = (By.XPATH, "//*[contains(@class, 'Modal_modal__title_shadow__')]")
+    ORDER_ID_LABEL = (By.XPATH, '//p[text()="идентификатор заказа"]')
+    

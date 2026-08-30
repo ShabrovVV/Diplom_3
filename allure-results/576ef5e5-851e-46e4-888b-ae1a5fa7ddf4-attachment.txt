@@ -1,0 +1,1 @@
+[33mWARNING [0m selenium.webdriver.common.selenium_manager:selenium_manager.py:137 The geckodriver version (0.37.0) detected in PATH at C:\Users\User\WebDriver\bin\geckodriver.exe might not be compatible with the detected firefox version (154.0.1); currently, geckodriver 0.37.1 is recommended for firefox 154.*, so it is advised to delete the driver in PATH and retry
