@@ -55,6 +55,12 @@ class BasePage:
         element = self.wait.until(EC.visibility_of_element_located(locator))
         return element.text
 
+    @allure.step("Найти элемент {locator}")
+    def find_element(self, locator):
+        return self.wait.until(
+            EC.visibility_of_element_located(locator)
+        )
+
     @allure.step("Дождаться появления элемента {locator}")
     def wait_for_visible(self, locator):
         return self.wait.until(EC.visibility_of_element_located(locator))

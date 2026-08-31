@@ -59,7 +59,9 @@ class MainPage(BasePage):
     @allure.step("Получить текущее значение счётчика булки")
     def get_bun_counter_value(self):
         try:
-            counter = self.driver.find_element(*MainPageLocators.INGREDIENT_COUNTER)
+            counter = self.find_element(
+                MainPageLocators.INGREDIENT_COUNTER
+            )
             return int(counter.text.strip())
         except Exception:
             return 0
